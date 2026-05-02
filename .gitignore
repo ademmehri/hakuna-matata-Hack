@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+ENV/
+*.wav
+*.mp3
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+.vscode/
+
+# Whisper Models (don't push these!)
+~/.cache/whisper/
+whisper-main/
+edge-tts-master/
+
+# Datasets
+plantvillage dataset/
+*.zip
+*.tar.gz

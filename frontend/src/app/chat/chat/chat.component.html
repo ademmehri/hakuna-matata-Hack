@@ -1,0 +1,53 @@
+<header>
+  <h1>زيتوني</h1>
+  <button class="logout-btn" (click)="logout()">خروج</button>
+</header>
+
+<main #chatContainer>
+  <div *ngFor="let msg of messages"
+       class="chat-bubble"
+       [ngClass]="msg.isUser ? 'user-bubble' : 'ai-bubble'">
+    <img *ngIf="msg.imageUrl" [src]="msg.imageUrl" class="chat-image" />
+    <span>{{ msg.text }}</span>
+  </div>
+</main>
+
+<!-- Image Preview -->
+<div *ngIf="previewUrl" class="image-preview">
+  <img [src]="previewUrl" />
+  <button class="clear-btn" (click)="clearImage()">&times;</button>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" hidden />
+
+  <button class="btn side-btn" (click)="openCamera()" title="الكاميرا">
+    <svg viewBox="0 0 24 24"><path d="M12 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6-3h-3c0-1.1-.9-2-2-2s-2 .9-2 2H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm1 12H5V10h14v10z"/></svg>
+  </button>
+
+  <button class="btn voice-btn" [class.recording]="isRecording" (click)="toggleRecording()" title="تسجيل صوتي">
+    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+  </button>
+
+  <button class="btn side-btn" (click)="fileInput.click()" title="تحميل صورة">
+    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+  </button>
+
+  <div class="send-btn-container">
+    <button class="btn side-btn" (click)="sendImage()" [disabled]="!currentImageBase64" title="إرسال">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Camera Modal -->
+<div *ngIf="cameraOpen" class="camera-modal">
+  <video #videoElement autoplay playsinline></video>
+  <div class="camera-controls">
+    <button class="capture-btn" (click)="capturePhoto()"></button>
+    <button class="close-cam-btn" (click)="closeCamera()">&times;</button>
+  </div>
+</div>
+
+<canvas #canvasElement hidden></canvas>
